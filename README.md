@@ -43,7 +43,6 @@ https://hub.docker.com/r/josellave123/entrega-final
 
 Levanta automáticamente la API + MongoDB
 
-```bash
 # Iniciar servicios
 docker-compose up
 
