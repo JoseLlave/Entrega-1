@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  test-mongodb:
+    image: mongo:6
+    container_name: test_mongodb
+    ports:
+      - "27018:27017"  # Puerto diferente para no conflictos
+    volumes:
+      - test_mongo_data:/data/db
+
+  test-app:
+    build: .
+    container_name: test_app
+    environment:
+      - MONGO_URL=mongodb://test-mongodb:27017/test_entrega1
+      - NODE_ENV=test
+    depends_on:
+      - test-mongodb
+    command: ["npm", "test"]
+    volumes:
+      - ./test:/usr/src/app/test
+
+volumes:
+  test_mongo_data:

@@ -1,7 +1,4 @@
-// src/utils/faker.js - Módulo personalizado para generar datos falsos
-
 class CustomFaker {
-    // Nombres en español
     static firstNames = [
         'Juan', 'María', 'Carlos', 'Ana', 'Luis', 'Laura', 'Pedro', 'Sofía', 
         'Miguel', 'Elena', 'José', 'Isabel', 'Javier', 'Carmen', 'Francisco', 
@@ -52,7 +49,6 @@ class CustomFaker {
     }
 
     static getBirthDate() {
-        // Fecha entre 1 y 10 años atrás
         const start = new Date();
         start.setFullYear(start.getFullYear() - 10);
         
@@ -71,14 +67,13 @@ class CustomFaker {
     }
 
     static getRecentDate() {
-        const hoursAgo = Math.floor(Math.random() * 72); // Hasta 3 días atrás
+        const hoursAgo = Math.floor(Math.random() * 72);
         const date = new Date();
         date.setHours(date.getHours() - hoursAgo);
         return date;
     }
 
     static getObjectId() {
-        // Genera un string que simula un ObjectId de MongoDB (24 caracteres hex)
         const timestamp = Math.floor(new Date().getTime() / 1000).toString(16).padStart(8, '0');
         const random = Array(16).fill(0)
             .map(() => Math.floor(Math.random() * 16).toString(16))
